@@ -1,5 +1,4 @@
 use crate::{
-    eabi::{i5, i6, i7},
     sys,
 };
 use core::ffi::c_void;
@@ -105,7 +104,7 @@ psp_extern! {
     /// < 0 if error else ringbuffer data size.
     pub fn sceMpegRingbufferQueryMemSize(packets: i32) -> i32;
 
-    #[psp(0x37295ED8, i6)]
+    #[psp(0x37295ED8)]
     /// # Parameters
     ///
     /// - `ringbuffer`: pointer to a [`SceMpegRingbuffer`] struct
@@ -169,7 +168,7 @@ psp_extern! {
     /// < 0 if error else decoder data size.
     pub fn sceMpegQueryMemSize(unk: i32) -> i32;
 
-    #[psp(0xD8C5F121, i7)]
+    #[psp(0xD8C5F121)]
     /// # Parameters
     ///
     /// - `mpeg`: will be filled
@@ -321,7 +320,7 @@ psp_extern! {
     /// 0 if success.
     pub fn sceMpegAvcDecodeMode(handle: SceMpeg, mode: *mut SceMpegAvcMode) -> i32;
 
-    #[psp(0x0E3C2E9D, i5)]
+    #[psp(0x0E3C2E9D)]
     /// # Parameters
     ///
     /// - `handle`: Instance handle

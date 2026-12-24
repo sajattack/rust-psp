@@ -1,4 +1,3 @@
-use crate::eabi::{i5, i6};
 use core::ffi::c_void;
 
 #[repr(C)]
@@ -1489,7 +1488,7 @@ psp_extern! {
         addr_len: socklen_t,
     ) -> i32;
 
-    #[psp(0x4A114C7C, i5)]
+    #[psp(0x4A114C7C)]
     pub fn sceNetInetGetsockopt(
         s: i32,
         level: i32,
@@ -1524,7 +1523,7 @@ psp_extern! {
         flags: i32,
     ) -> isize;
 
-    #[psp(0xC91142E4, i6)]
+    #[psp(0xC91142E4)]
     pub fn sceNetInetRecvfrom(
         s: i32,
         buf: *mut c_void,
@@ -1542,7 +1541,7 @@ psp_extern! {
         flags: i32,
     ) -> isize;
 
-    #[psp(0x05038FC7, i6)]
+    #[psp(0x05038FC7)]
     pub fn sceNetInetSendto(
         s: i32,
         buf: *const c_void,
@@ -1552,7 +1551,7 @@ psp_extern! {
         to_len: socklen_t,
     ) -> isize;
 
-    #[psp(0x2FE71FE7, i5)]
+    #[psp(0x2FE71FE7)]
     pub fn sceNetInetSetsockopt(
         s: i32,
         level: i32,

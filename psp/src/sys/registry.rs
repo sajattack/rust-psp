@@ -1,4 +1,3 @@
-use crate::eabi::i5;
 use core::ffi::c_void;
 
 pub const SYSTEM_REGISTRY: [u8; 7] = *b"/system";
@@ -143,7 +142,7 @@ psp_extern! {
     /// 0 on success, < 0 on error
     pub fn sceRegFlushCategory(dir_handle: RegistryHandle) -> i32;
 
-    #[psp(0xD4475AA8, i5)]
+    #[psp(0xD4475AA8)]
     /// Get a key's information
     ///
     /// # Parameters

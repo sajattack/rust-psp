@@ -253,6 +253,11 @@ mod libunwind_shims {
     }
 
     #[no_mangle]
+    unsafe extern "C" fn fwrite(_stream: *const u8) -> i32 {
+        -1
+    }
+
+    #[no_mangle]
     #[allow(deprecated)]
     unsafe extern "C" fn abort() {
         loop {

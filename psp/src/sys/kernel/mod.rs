@@ -1,4 +1,3 @@
-use crate::eabi::i5;
 use core::{ffi::c_void, fmt};
 
 mod thread;
@@ -116,7 +115,7 @@ psp_extern! {
     #![flags = 0x4000]
     #![version = (0, 0)]
 
-    #[psp(0x237DBD4F, i5)]
+    #[psp(0x237DBD4F)]
     /// Allocate a memory block from a memory partition.
     ///
     /// # Parameters
@@ -840,7 +839,7 @@ psp_extern! {
         option: *mut SceKernelLMOption,
     ) -> SceUid;
 
-    #[psp(0x50F0C1EC, i5)]
+    #[psp(0x50F0C1EC)]
     /// Start a loaded module.
     ///
     /// # Parameters

@@ -71,7 +71,7 @@ pub const fn lib_name_bytes<const T: usize>(name: &str) -> [u8; T] {
 
 /// A complex macro used to define and link a PSP system library.
 macro_rules! psp_extern {
-    // Generate body with default ABI.
+    // Generate body
     (__BODY $name:ident ($($arg:ident : $arg_ty:ty),*) $(-> $ret:ty)?) => {{
         paste! {
             extern "C" {
@@ -81,33 +81,13 @@ macro_rules! psp_extern {
             func($($arg),*)
         }
     }};
-
-    // Generate body with an ABI mapper
-    (__BODY $abi:ident $name:ident ($($arg:ident : $arg_ty:ty),*) $(-> $ret:ty)?) => {{
-        type Func = unsafe extern "C" fn($($arg : $arg_ty),*) $(-> $ret)?;
-
-        paste! {
-            extern "C" {
-                pub fn [< __ $name _stub >]($($arg : $arg_ty),*) $(-> $ret)?;
-            }
-            let func = [< __ $name _stub >] as Func;
-
-            // The transmutes here are for newtypes that fit into a single
-            // register.
-            core::mem::transmute($abi(
-                $(core::mem::transmute($arg)),*,
-                core::mem::transmute(func),
-            ))
-        }
-    }};
-
     (
         #![name = $lib_name:expr]
         #![flags = $lib_flags:expr]
         #![version = ($lib_major_version:expr, $lib_minor_version:expr)]
 
         $(
-            #[psp($nid:expr $(, $abi:ident)?)]
+            #[psp($nid:expr)]
             $(#[$attr:meta])*
             pub fn $name:ident($($arg:ident : $arg_ty:ty),* $(,)?)
             $(-> $ret:ty)?;
@@ -190,7 +170,7 @@ macro_rules! psp_extern {
                         #[cfg(target_os = "psp")]
                         {
                             psp_extern!(
-                                __BODY $($abi)?
+                                __BODY 
                                 $name($($arg : $arg_ty),*) $(-> $ret)?
                             )
                         }
@@ -199,7 +179,6 @@ macro_rules! psp_extern {
                         {
                             // Get rid of warnings
                             $(let _arg = $arg;)*
-                            $(let _abi = $abi;)?
 
                             panic!("tried to call PSP system function on non-PSP target");
                         }

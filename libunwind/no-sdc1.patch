@@ -1,7 +1,19 @@
-diff -u ../../rustc/src/llvm-project/libunwind/src/UnwindRegistersRestore.S src/UnwindRegistersRestore.S
---- ../../rustc/src/llvm-project/libunwind/src/UnwindRegistersRestore.S	2020-04-27 15:40:17.000000000 -0400
-+++ src/UnwindRegistersRestore.S	2020-05-04 14:29:35.000000000 -0400
-@@ -823,22 +823,38 @@
+From 663e75aa003147b5e66df2e2bf95a875bbc48f55 Mon Sep 17 00:00:00 2001
+From: Marko Mijalkovic <marko.mijalkovic97@gmail.com>
+Date: Thu, 24 Dec 2026 11:29:20 -0700
+Subject: [PATCH] replace sdc1/ldc1, as the PSP does not have those
+ instructions
+
+---
+ libunwind/src/UnwindRegistersRestore.S | 48 +++++++++++++++++---------
+ libunwind/src/UnwindRegistersSave.S    | 48 +++++++++++++++++---------
+ 2 files changed, 64 insertions(+), 32 deletions(-)
+
+diff --git a/libunwind/src/UnwindRegistersRestore.S b/libunwind/src/UnwindRegistersRestore.S
+index 37e8156408cf..9326639d55f9 100644
+--- a/libunwind/src/UnwindRegistersRestore.S
++++ b/libunwind/src/UnwindRegistersRestore.S
+@@ -1013,22 +1013,38 @@ DEFINE_LIBUNWIND_FUNCTION(_ZN9libunwind18Registers_mips_o326jumptoEv)
    .set nomacro
  #ifdef __mips_hard_float
  #if __mips_fpr != 64
@@ -56,11 +68,12 @@ diff -u ../../rustc/src/llvm-project/libunwind/src/UnwindRegistersRestore.S src/
  #else
    ldc1  $f0, (4 * 36 + 8 * 0)($4)
    ldc1  $f1, (4 * 36 + 8 * 1)($4)
-diff -u ../../rustc/src/llvm-project/libunwind/src/UnwindRegistersSave.S src/UnwindRegistersSave.S
---- ../../rustc/src/llvm-project/libunwind/src/UnwindRegistersSave.S	2020-04-27 15:40:17.000000000 -0400
-+++ src/UnwindRegistersSave.S	2020-05-04 14:29:35.000000000 -0400
-@@ -168,22 +168,38 @@
-   sw    $8,  (4 * 34)($4)
+diff --git a/libunwind/src/UnwindRegistersSave.S b/libunwind/src/UnwindRegistersSave.S
+index f44f6a133196..a16d213f6586 100644
+--- a/libunwind/src/UnwindRegistersSave.S
++++ b/libunwind/src/UnwindRegistersSave.S
+@@ -230,22 +230,38 @@ DEFINE_LIBUNWIND_FUNCTION(__unw_getcontext)
+ #endif
  #ifdef __mips_hard_float
  #if __mips_fpr != 64
 -  sdc1  $f0, (4 * 36 + 8 * 0)($4)
@@ -114,3 +127,6 @@ diff -u ../../rustc/src/llvm-project/libunwind/src/UnwindRegistersSave.S src/Unw
  #else
    sdc1  $f0, (4 * 36 + 8 * 0)($4)
    sdc1  $f1, (4 * 36 + 8 * 1)($4)
+-- 
+2.56.1
+

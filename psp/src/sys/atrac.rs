@@ -1,4 +1,3 @@
-use crate::eabi::i5;
 use core::ffi::c_void;
 
 #[repr(C)]
@@ -38,7 +37,7 @@ psp_extern! {
         bufsize: usize,
     ) -> i32;
 
-    #[psp(0x6A8C3CD5, i5)]
+    #[psp(0x6A8C3CD5)]
     /// Decode a frame of data.
     ///
     /// # Parameters

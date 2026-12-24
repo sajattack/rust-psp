@@ -1,4 +1,3 @@
-use crate::eabi::{i6, i_ii_i_ri, i_ii_i_rii};
 use crate::sys::ScePspDateTime;
 use crate::sys::SceUid;
 use core::ffi::c_void;
@@ -245,7 +244,7 @@ psp_extern! {
     pub fn sceIoWriteAsync(fd: SceUid, data: *const c_void, size: u32)
      -> i32;
 
-    #[psp(0x27EB27B8, i_ii_i_rii)]
+    #[psp(0x27EB27B8)]
     /// Reposition read/write file descriptor offset
     ///
     /// # Parameters
@@ -261,7 +260,7 @@ psp_extern! {
     /// The position in the file after the seek.
     pub fn sceIoLseek(fd: SceUid, offset: i64, whence: IoWhence) -> i64;
 
-    #[psp(0x71B19E77, i_ii_i_ri)]
+    #[psp(0x71B19E77)]
     /// Reposition read/write file descriptor offset (asynchronous)
     ///
     /// # Parameters
@@ -408,7 +407,7 @@ psp_extern! {
     /// < 0 on error
     pub fn sceIoDclose(fd: SceUid) -> i32;
 
-    #[psp(0x54F5FB11, i6)]
+    #[psp(0x54F5FB11)]
     /// Send a devctl command to a device.
     ///
     ///  # Parameters
@@ -432,7 +431,7 @@ psp_extern! {
         outlen: i32
     ) -> i32;
 
-    #[psp(0xB2A628C1,i6)]
+    #[psp(0xB2A628C1)]
     /// Assigns one IO device to another (I guess)
     ///
     /// # Parameters
@@ -495,7 +494,7 @@ psp_extern! {
     /// < 0 on error.
     pub fn sceIoChstat(file: *const u8, stat: *mut SceIoStat, bits: i32) -> i32;
 
-    #[psp(0x63632449, i6)]
+    #[psp(0x63632449)]
     /// Perform an ioctl on a device.
     ///
     /// # Parameters
@@ -519,7 +518,7 @@ psp_extern! {
         outlen: i32
     ) -> i32;
 
-    #[psp(0xE95A012B, i6)]
+    #[psp(0xE95A012B)]
     /// Perform an ioctl on a device. (asynchronous)
     ///
     /// # Parameters

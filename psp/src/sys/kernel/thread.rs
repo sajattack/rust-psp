@@ -7,7 +7,6 @@
 //! version of Puzzle Bobble.
 
 use super::SceUid;
-use crate::eabi::i6;
 use core::ffi::c_void;
 
 /// Structure to hold the psp profiler register values
@@ -453,7 +452,7 @@ psp_extern! {
     /// The type, < 0 on error
     pub fn sceKernelGetThreadmanIdType(uid: SceUid) -> SceKernelIdListType;
 
-    #[psp(0x446D8DE6, i6)]
+    #[psp(0x446D8DE6)]
     /// Create a thread.
     ///
     /// This function does not directly run a thread, it simply returns a thread

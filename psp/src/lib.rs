@@ -37,7 +37,6 @@ pub mod debug;
 
 #[macro_use]
 mod vfpu;
-mod eabi;
 pub mod math;
 pub mod sys;
 #[cfg(not(feature = "stub-only"))]
