@@ -1,0 +1,67 @@
+From 9db7f28337a2eccc937ebe448f3ee463dad22282 Mon Sep 17 00:00:00 2001
+From: Paul Sajna <hello@paulsajna.com>
+Date: Thu, 24 Dec 2026 21:06:44 -0700
+Subject: [PATCH] [LibUnwind][Mips] Accept mips eabi
+
+---
+ libunwind/include/__libunwind_config.h | 2 +-
+ libunwind/src/UnwindRegistersRestore.S | 2 +-
+ libunwind/src/UnwindRegistersSave.S    | 2 +-
+ libunwind/src/libunwind.cpp            | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/libunwind/include/__libunwind_config.h b/libunwind/include/__libunwind_config.h
+index 30a6e891bac5..a9627044f1fb 100644
+--- a/libunwind/include/__libunwind_config.h
++++ b/libunwind/include/__libunwind_config.h
+@@ -108,7 +108,7 @@
+ #  define _LIBUNWIND_CURSOR_SIZE 24
+ #  define _LIBUNWIND_HIGHEST_DWARF_REGISTER _LIBUNWIND_HIGHEST_DWARF_REGISTER_HEXAGON
+ # elif defined(__mips__)
+-#  if defined(_ABIO32) && _MIPS_SIM == _ABIO32
++#  if defined(_ABIO32) && _MIPS_SIM == _ABIO32 || defined(__mips_eabi)
+ #    define _LIBUNWIND_TARGET_MIPS_O32 1
+ #    if defined(__mips_hard_float)
+ #      define _LIBUNWIND_CONTEXT_SIZE 50
+diff --git a/libunwind/src/UnwindRegistersRestore.S b/libunwind/src/UnwindRegistersRestore.S
+index 36f2d4b0cffb..d44eeba27f18 100644
+--- a/libunwind/src/UnwindRegistersRestore.S
++++ b/libunwind/src/UnwindRegistersRestore.S
+@@ -1004,7 +1004,7 @@ DEFINE_LIBUNWIND_FUNCTION(_ZN9libunwind17Registers_hexagon6jumptoEv)
+   r1 = memw(r0+#4)
+   r0 = memw(r0)
+   jumpr r31
+-#elif defined(__mips__) && defined(_ABIO32) && _MIPS_SIM == _ABIO32
++#elif defined(__mips__) && defined(_ABIO32) && _MIPS_SIM == _ABIO32 || defined(__mips_eabi)
+ 
+ //
+ // void libunwind::Registers_mips_o32::jumpto()
+diff --git a/libunwind/src/UnwindRegistersSave.S b/libunwind/src/UnwindRegistersSave.S
+index ae5c59b723c4..2321f3dea56c 100644
+--- a/libunwind/src/UnwindRegistersSave.S
++++ b/libunwind/src/UnwindRegistersSave.S
+@@ -223,7 +223,7 @@ DEFINE_LIBUNWIND_FUNCTION(__unw_getcontext)
+   ret
+ #endif
+ 
+-#elif defined(__mips__) && defined(_ABIO32) && _MIPS_SIM == _ABIO32
++#elif defined(__mips__) && defined(_ABIO32) && _MIPS_SIM == _ABIO32 || defined(__mips_eabi)
+ 
+ #
+ # extern int __unw_getcontext(unw_context_t* thread_state)
+diff --git a/libunwind/src/libunwind.cpp b/libunwind/src/libunwind.cpp
+index 29364a0fe281..5f87aa5224d8 100644
+--- a/libunwind/src/libunwind.cpp
++++ b/libunwind/src/libunwind.cpp
+@@ -113,7 +113,7 @@ _LIBUNWIND_HIDDEN int __unw_init_local(unw_cursor_t *cursor,
+ # define REGISTER_KIND Registers_or1k
+ #elif defined(__hexagon__)
+ # define REGISTER_KIND Registers_hexagon
+-#elif defined(__mips__) && defined(_ABIO32) && _MIPS_SIM == _ABIO32
++#elif defined(__mips__) && defined(_ABIO32) && _MIPS_SIM == _ABIO32 || defined(__mips_eabi)
+ # define REGISTER_KIND Registers_mips_o32
+ #elif defined(__mips64)
+ # define REGISTER_KIND Registers_mips_newabi
+-- 
+2.56.1
+
